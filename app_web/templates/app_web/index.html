@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ descripcion }}">
+    <title>{{ nombre }} | Portfolio</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#inicio">{{ nombre }}</a>
+        <nav aria-label="Navegación principal">
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="#certificaciones">Certificaciones</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio" aria-labelledby="hero-title">
+            <p class="eyebrow">Portfolio personal</p>
+            <h1 id="hero-title">Hola, soy {{ nombre }}</h1>
+            <p class="hero-title">{{ titulo }}</p>
+            <a class="button" href="#certificaciones">Conocé mi formación</a>
+        </section>
+
+        <section class="content-section" id="sobre-mi" aria-labelledby="about-title">
+            <h2 id="about-title">Sobre mí</h2>
+            <p>{{ descripcion }}</p>
+        </section>
+
+        <section class="content-section" id="certificaciones" aria-labelledby="certifications-title">
+            <h2 id="certifications-title">Formación y certificaciones</h2>
+            <ul class="certification-list">
+                {% for certificacion in certificaciones %}
+                    <li>{{ certificacion }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span data-current-year></span> {{ nombre }}</p>
+    </footer>
+</body>
+</html>
